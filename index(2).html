@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تاسك Brawl Stars | كؤوس ورانكد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700;800&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+
+  /* =========================================================
+     ✏️ منطقة التعديل السريع — غيّر أي نص هنا وهيتغير في الموقع كله
+     ========================================================= */
+
+  :root{
+    --bg-0:#0c0a16;
+    --bg-1:#161129;
+    --bg-2:#1e1836;
+    --gold:#ffc94d;
+    --pink:#ff3e6c;
+    --teal:#2fe6b8;
+    --line:rgba(255,255,255,0.08);
+    --txt-1:#f4f2fb;
+    --txt-2:#a8a2c2;
+    --txt-3:#726c92;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg-0);
+    color:var(--txt-1);
+    font-family:'Tajawal', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,62,108,0.16), transparent 45%),
+      radial-gradient(circle at 85% 0%, rgba(47,230,184,0.12), transparent 40%),
+      radial-gradient(circle at 50% 100%, rgba(255,201,77,0.08), transparent 50%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{max-width:960px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+
+  h1,h2,h3{font-family:'Changa', sans-serif; font-weight:700; letter-spacing:.3px;}
+
+  /* ---------- Header ---------- */
+  header{padding:64px 0 48px; text-align:center;}
+
+  .badge-top{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--bg-2); border:1px solid var(--line);
+    padding:7px 18px; border-radius:999px;
+    font-size:13px; color:var(--teal); font-weight:700;
+    margin-bottom:28px;
+  }
+  .badge-top .dot{width:7px; height:7px; border-radius:50%; background:var(--teal); box-shadow:0 0 10px var(--teal);}
+
+  header h1{
+    font-size:clamp(32px,6vw,52px);
+    line-height:1.15;
+    background:linear-gradient(90deg, var(--gold), var(--pink));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:16px;
+  }
+
+  header p.sub{
+    color:var(--txt-2); font-size:17px; max-width:520px; margin:0 auto;
+  }
+
+  .cta-row{display:flex; justify-content:center; gap:14px; margin-top:34px; flex-wrap:wrap;}
+
+  .cta-row a{
+    font-family:'Changa', sans-serif;
+    text-decoration:none;
+    padding:14px 30px;
+    border-radius:12px;
+    font-weight:700;
+    font-size:15px;
+    transition:transform .15s ease;
+  }
+  .cta-row a.primary{background:var(--teal); color:#05261e;}
+  .cta-row a.secondary{background:transparent; color:var(--txt-1); border:1px solid var(--line);}
+  .cta-row a:hover{transform:translateY(-2px);}
+
+  /* ---------- Meta note ---------- */
+  .meta-note{
+    max-width:640px; margin:0 auto 56px; text-align:center;
+    background:var(--bg-1); border:1px solid rgba(255,201,77,0.25);
+    border-radius:16px; padding:16px 22px;
+    color:var(--gold); font-size:14.5px; font-weight:700;
+  }
+
+  /* ---------- Section headers ---------- */
+  .section{padding:40px 0;}
+  .section-head{margin-bottom:28px;}
+  .section-head .eyebrow{
+    font-size:13px; font-weight:700; letter-spacing:1px;
+    text-transform:uppercase;
+  }
+  .eyebrow.ranked{color:var(--pink);}
+  .eyebrow.trophy{color:var(--gold);}
+  .section-head h2{font-size:26px; margin-top:6px;}
+
+  /* ---------- Cards ---------- */
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media(max-width:640px){.grid{grid-template-columns:1fr;}}
+
+  .card{
+    background:var(--bg-1);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:22px;
+    display:flex; flex-direction:column; gap:16px;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .card:hover{transform:translateY(-3px);}
+
+  .card.ranked:hover{border-color:rgba(255,62,108,0.4);}
+  .card.trophy:hover{border-color:rgba(255,201,77,0.4);}
+
+  .path{
+    display:flex; align-items:center; gap:10px;
+    font-size:15px; font-weight:700; color:var(--txt-1);
+  }
+  .path .from{color:var(--txt-2); font-weight:500;}
+  .path svg{flex-shrink:0; opacity:.7;}
+
+  .price-row{display:flex; align-items:center; justify-content:space-between; margin-top:auto;}
+
+  .price{font-family:'Changa', sans-serif; font-size:24px; font-weight:700;}
+  .price span{font-size:13px; color:var(--txt-3); font-weight:400; font-family:'Tajawal', sans-serif;}
+  .price.ranked-color{color:var(--pink);}
+  .price.trophy-color{color:var(--gold);}
+
+  .order-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--bg-2);
+    color:var(--txt-1);
+    border:1px solid var(--line);
+    padding:10px 18px;
+    border-radius:10px;
+    font-family:'Tajawal', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+    text-decoration:none;
+  }
+  .card.ranked .order-btn:hover{background:var(--pink); border-color:var(--pink); color:#3a0713;}
+  .card.trophy .order-btn:hover{background:var(--gold); border-color:var(--gold); color:#3a2900;}
+
+  /* ---------- Custom / negotiate card ---------- */
+  .custom-card{
+    margin-top:18px;
+    background:linear-gradient(120deg, rgba(47,230,184,0.08), rgba(255,62,108,0.08));
+    border:1px dashed rgba(255,255,255,0.18);
+    border-radius:16px;
+    padding:26px;
+    display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  }
+  .custom-card h3{font-size:18px; margin-bottom:6px;}
+  .custom-card p{color:var(--txt-2); font-size:14px; max-width:400px;}
+  .custom-card .order-btn{background:var(--teal); color:#05261e; border:none;}
+  .custom-card .order-btn:hover{filter:brightness(1.08);}
+
+  /* ---------- Footer ---------- */
+  footer{
+    text-align:center; padding:60px 0 40px;
+    color:var(--txt-3); font-size:13px;
+    border-top:1px solid var(--line); margin-top:40px;
+  }
+  footer a{color:var(--teal); text-decoration:none; font-weight:700;}
+
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="badge-top"><span class="dot"></span> خدمة تاسك احترافية</div>
+    <h1>تاسك الكؤوس والرانكد<br>في Brawl Stars</h1>
+    <p class="sub">وصول سريع وآمن لأي رانك أو رصيد كؤوس عايزه، بإشراف مباشر مني وبأبطال ميتا بس.</p>
+    <div class="cta-row">
+      <a href="#ranked" class="primary">اطلب تاسك رانكد</a>
+      <a href="#trophies" class="secondary">اطلب تاسك كؤوس</a>
+    </div>
+  </header>
+
+  <div class="meta-note">⚡ ملحوظة: التاسك بيتم بأبطال الميتا فقط لضمان أسرع وأفضل نتيجة.</div>
+
+  <!-- ========================= رانكد ========================= -->
+  <section class="section" id="ranked">
+    <div class="section-head">
+      <div class="eyebrow ranked">ranked</div>
+      <h2>تاسك الرانكد</h2>
+    </div>
+    <div class="grid" id="ranked-grid"></div>
+  </section>
+
+  <!-- ========================= كؤوس ========================= -->
+  <section class="section" id="trophies">
+    <div class="section-head">
+      <div class="eyebrow trophy">trophies</div>
+      <h2>تاسك الكؤوس</h2>
+    </div>
+    <div class="grid" id="trophy-grid"></div>
+
+    <div class="custom-card">
+      <div>
+        <h3>تاسك كؤوس إجمالي / عدد كبير؟</h3>
+        <p>ابعتلي رقم الكؤوس الحالي والمستهدف، ونتفق على السعر مباشرة على واتساب.</p>
+      </div>
+      <a class="order-btn" id="custom-order">تواصل على واتساب</a>
+    </div>
+  </section>
+
+  <footer>
+    كل الطلبات بتتحول لواتساب مباشرة للتأكيد والتفاصيل — <a href="https://wa.me/201554423413" target="_blank" rel="noopener">تواصل هنا</a>
+  </footer>
+
+</div>
+
+<script>
+
+  /* =========================================================
+     ✏️ عدّل هنا: رقم الواتساب + الأسعار + النصوص
+     كل عنصر عبارة عن: from (من) / to (لـ) / price (السعر بالجنيه)
+     ========================================================= */
+
+  const WHATSAPP_NUMBER = "201554423413";
+
+  const rankedServices = [
+    { from: "دايموند", to: "ميثيك",   price: 50  },
+    { from: "دايموند", to: "ليجند 1", price: 200 },
+    { from: "دايموند", to: "ليجند 2", price: 300 },
+    { from: "ميثيك",   to: "ليجند 1", price: 150 },
+    { from: "ميثيك",   to: "ليجند 2", price: 250 },
+  ];
+
+  const trophyServices = [
+    { from: "0",         to: "برستيج 1", price: 100  },
+    { from: "250",       to: "برستيج 1", price: 75   },
+    { from: "500",       to: "برستيج 1", price: 50   },
+    { from: "750",       to: "برستيج 1", price: 25   },
+    { from: "برستيج 1",  to: "برستيج 2", price: 200  },
+    { from: "برستيج 2",  to: "برستيج 3", price: 1500 },
+  ];
+
+  /* ========================================================= */
+
+  const arrowSVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>`;
+
+  function buildWhatsappLink(message){
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  }
+
+  function renderCards(list, containerId, type){
+    const container = document.getElementById(containerId);
+    list.forEach(item => {
+      const card = document.createElement('div');
+      card.className = `card ${type}`;
+
+      const message = type === 'ranked'
+        ? `السلام عليكم، عايز تاسك رانكد من ${item.from} لـ ${item.to} بسعر ${item.price} جنيه`
+        : `السلام عليكم، عايز تاسك كؤوس من ${item.from} لـ ${item.to} بسعر ${item.price} جنيه`;
+
+      card.innerHTML = `
+        <div class="path">
+          <span class="from">${item.from}</span>
+          ${arrowSVG}
+          <span>${item.to}</span>
+        </div>
+        <div class="price-row">
+          <div class="price ${type}-color">${item.price} <span>جنيه</span></div>
+          <a class="order-btn" target="_blank" rel="noopener" href="${buildWhatsappLink(message)}">اطلب الآن</a>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  renderCards(rankedServices, 'ranked-grid', 'ranked');
+  renderCards(trophyServices, 'trophy-grid', 'trophy');
+
+  document.getElementById('custom-order').href = buildWhatsappLink(
+    "السلام عليكم، عايز تاسك كؤوس إجمالي، وعايز أتفق على السعر."
+  );
+
+</script>
+
+</body>
+</html>
